@@ -5,7 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#f5f5f7">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="REVI HUB">
     <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" id="pwa-manifest-link">
     <title>REVI HUB · Personal Intelligence OS</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -87,6 +90,25 @@
             padding: 3px;
             border-radius: 9999px;
         }
+        /* 터치/클릭 시 브라우저 기본 어두운/검은색 하이라이트 및 active 딤드 현상 완전 차단 */
+        button, a, [role="button"], .cursor-pointer, .housing-filter-btn, .housing-type-btn, .prog-filter-btn, .prog-region-btn {
+            -webkit-tap-highlight-color: transparent !important;
+            tap-highlight-color: transparent !important;
+            -webkit-touch-callout: none !important;
+            user-select: none !important;
+            -webkit-user-select: none !important;
+            outline: none !important;
+        }
+        button:focus, button:active, a:focus, a:active, .housing-filter-btn:active, .housing-type-btn:active, .prog-filter-btn:active, .prog-region-btn:active {
+            outline: none !important;
+            box-shadow: none !important;
+            filter: none !important;
+        }
+        .m-tab-btn:active, .tab-btn:active {
+            background-color: rgba(0, 113, 227, 0.08) !important;
+            color: inherit !important;
+            filter: none !important;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
@@ -135,11 +157,11 @@
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                         <span id="last-sync-time">2026.12.16 08:00</span>
                     </div>
-                    <button type="button" onclick="openAppGuideModal()" class="p-2 sm:px-3 sm:py-1.5 bg-black/[0.04] hover:bg-black/[0.08] text-[#1d1d1f] text-xs font-medium rounded-full transition inline-flex items-center gap-1.5" title="앱 설치 안내">
+                    <button type="button" id="install-app-btn" onclick="triggerInstallApp()" class="p-2 sm:px-3 sm:py-1.5 bg-black/[0.04] hover:bg-black/[0.08] text-[#1d1d1f] text-xs font-medium rounded-full transition inline-flex items-center gap-1.5" title="앱 설치">
                         <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">App 설치</span>
                     </button>
-                    <button type="button" onclick="dailySync()" class="px-3 py-1.5 bg-[#0071e3] hover:bg-[#0077ed] active:scale-95 text-white text-xs font-medium rounded-full transition inline-flex items-center gap-1.5">
+                    <button type="button" onclick="dailySync()" class="px-3 py-1.5 bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs font-medium rounded-full transition inline-flex items-center gap-1.5">
                         <i data-lucide="refresh-cw" class="w-3 h-3"></i>
                         <span>최신화</span>
                     </button>
@@ -298,24 +320,24 @@
                 </div>
                 <!-- 지역구 필터 -->
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-3 border-t border-black/[0.05]">
-                    <button type="button" onclick="filterHousing('ALL', this)" class="housing-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shrink-0 transition">부산 전체</button>
-                    <button type="button" onclick="filterHousing('남구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">남구</button>
-                    <button type="button" onclick="filterHousing('연제구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">연제구</button>
-                    <button type="button" onclick="filterHousing('금정구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">금정구</button>
-                    <button type="button" onclick="filterHousing('수영구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">수영구</button>
-                    <button type="button" onclick="filterHousing('부산진구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">부산진구</button>
-                    <button type="button" onclick="filterHousing('동래구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">동래구</button>
-                    <button type="button" onclick="filterHousing('해운대구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">해운대구</button>
+                    <button type="button" onclick="filterHousing('ALL', this)" class="housing-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0071e3] text-white shrink-0">부산 전체</button>
+                    <button type="button" onclick="filterHousing('남구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0">남구</button>
+                    <button type="button" onclick="filterHousing('연제구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0">연제구</button>
+                    <button type="button" onclick="filterHousing('금정구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0">금정구</button>
+                    <button type="button" onclick="filterHousing('수영구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0">수영구</button>
+                    <button type="button" onclick="filterHousing('부산진구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0">부산진구</button>
+                    <button type="button" onclick="filterHousing('동래구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0">동래구</button>
+                    <button type="button" onclick="filterHousing('해운대구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0">해운대구</button>
                 </div>
             </div>
 
             <!-- 유형/기관/검색 바 -->
             <div class="bento-card p-3.5 sm:p-4 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                    <button type="button" onclick="setHousingType('ALL', this)" class="housing-type-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shrink-0 transition">전체 유형</button>
-                    <button type="button" onclick="setHousingType('매입임대', this)" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">청년 매입임대</button>
-                    <button type="button" onclick="setHousingType('행복주택', this)" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">행복주택</button>
-                    <button type="button" onclick="setHousingType('전세임대', this)" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">전세임대</button>
+                    <button type="button" onclick="setHousingType('ALL', this)" class="housing-type-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0071e3] text-white shrink-0">전체 유형</button>
+                    <button type="button" onclick="setHousingType('매입임대', this)" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0">청년 매입임대</button>
+                    <button type="button" onclick="setHousingType('행복주택', this)" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0">행복주택</button>
+                    <button type="button" onclick="setHousingType('전세임대', this)" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0">전세임대</button>
                     <select id="housing-org-select" onchange="renderHousing()" class="px-3.5 py-1.5 bg-[#f5f5f7] rounded-full text-xs font-medium text-[#1d1d1f] shrink-0 focus:outline-none">
                         <option value="ALL">전체 기관 (LH + BMC)</option>
                         <option value="LH">LH 한국토지주택공사</option>
@@ -356,19 +378,19 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-3 border-t border-black/[0.05]">
-                    <button type="button" onclick="filterPrograms('ALL', this)" class="prog-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shrink-0 transition">전체 분야</button>
-                    <button type="button" onclick="filterPrograms('자산/금융', this)" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">자산·목돈마련</button>
-                    <button type="button" onclick="filterPrograms('생활/주거', this)" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">생활·주거·교통</button>
-                    <button type="button" onclick="filterPrograms('교육/직무', this)" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">교육·직무</button>
-                    <button type="button" onclick="filterPrograms('문화/건강', this)" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">문화·건강</button>
+                    <button type="button" onclick="filterPrograms('ALL', this)" class="prog-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0071e3] text-white shrink-0">전체 분야</button>
+                    <button type="button" onclick="filterPrograms('자산/금융', this)" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0">자산·목돈마련</button>
+                    <button type="button" onclick="filterPrograms('생활/주거', this)" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0">생활·주거·교통</button>
+                    <button type="button" onclick="filterPrograms('교육/직무', this)" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0">교육·직무</button>
+                    <button type="button" onclick="filterPrograms('문화/건강', this)" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0">문화·건강</button>
                 </div>
             </div>
 
             <div class="bento-card p-3.5 sm:p-4 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                    <button type="button" onclick="setProgramRegion('ALL', this)" class="prog-region-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shrink-0 transition">전체 (부산+전국)</button>
-                    <button type="button" onclick="setProgramRegion('부산', this)" class="prog-region-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">부산 지역한정</button>
-                    <button type="button" onclick="setProgramRegion('전국', this)" class="prog-region-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">전국 공통</button>
+                    <button type="button" onclick="setProgramRegion('ALL', this)" class="prog-region-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0071e3] text-white shrink-0">전체 (부산+전국)</button>
+                    <button type="button" onclick="setProgramRegion('부산', this)" class="prog-region-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0">부산 지역한정</button>
+                    <button type="button" onclick="setProgramRegion('전국', this)" class="prog-region-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0">전국 공통</button>
                 </div>
                 <div class="relative w-full md:w-64">
                     <input type="text" id="program-search" oninput="renderPrograms()" placeholder="지원사업명·혜택 검색..." class="w-full pl-3.5 pr-8 py-2 bg-[#f5f5f7] rounded-full text-xs text-[#1d1d1f] placeholder-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#0071e3]">
@@ -714,6 +736,77 @@
     </div>
 
     <script>
+        // PWA Web App Manifest 동적 주입 (갤럭시 S23+ / Chrome / 삼성 인터넷 앱 설치 지원)
+        let deferredInstallPrompt = null;
+
+        (function setupPWA() {
+            try {
+                const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1d1d1f"/><path d="M256 112L112 184l144 72 144-72-144-72z" fill="none" stroke="#ffffff" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 328l144 72 144-72" fill="none" stroke="#30d158" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 256l144 72 144-72" fill="none" stroke="#0a84ff" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+                const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+                const manifestObj = {
+                    name: 'REVI HUB · Personal Intelligence OS',
+                    short_name: 'REVI HUB',
+                    description: '부산 청년 맞춤형 주거 공고, 지원사업, 금융·고정비 및 데일리 브리핑 허브',
+                    start_url: './',
+                    scope: './',
+                    display: 'standalone',
+                    background_color: '#f5f5f7',
+                    theme_color: '#f5f5f7',
+                    orientation: 'portrait-primary',
+                    icons: [
+                        { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
+                        { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const linkEl = document.getElementById('pwa-manifest-link');
+                if (linkEl) linkEl.href = manifestUrl;
+
+                // 최소 Service Worker 등록 (크롬/S23+ PWA 설치 조건 충족용)
+                if ('serviceWorker' in navigator) {
+                    const swCode = `
+                        self.addEventListener('install', (e) => { self.skipWaiting(); });
+                        self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
+                        self.addEventListener('fetch', (e) => {
+                            if (e.request.method !== 'GET') return;
+                            e.respondWith(
+                                fetch(e.request).catch(() => caches.match(e.request))
+                            );
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                }
+            } catch (err) {}
+        })();
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            const installBtn = document.getElementById('install-app-btn');
+            if (installBtn) {
+                installBtn.classList.remove('bg-black/[0.04]');
+                installBtn.classList.add('bg-[#0071e3]/10', 'text-[#0071e3]', 'font-semibold');
+            }
+        });
+
+        async function triggerInstallApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choiceResult = await deferredInstallPrompt.userChoice;
+                if (choiceResult.outcome === 'accepted') {
+                    showToast('REVI HUB 앱이 홈 화면에 설치되었습니다.');
+                }
+                deferredInstallPrompt = null;
+                return;
+            }
+            openAppGuideModal();
+        }
+
         const defaultHousingData = [
             {
                 id: 1,
@@ -1301,26 +1394,22 @@
         function setHousingType(type, el) {
             currentHousingType = type;
             document.querySelectorAll('.housing-type-btn').forEach(btn => {
-                btn.classList.remove('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
-                btn.classList.add('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
+                btn.className = 'housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0';
             });
             if (el) {
-                el.classList.remove('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
-                el.classList.add('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
+                el.className = 'housing-type-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0071e3] text-white shrink-0';
             }
             renderHousing();
         }
 
         function filterHousing(district, el) {
             document.querySelectorAll('.housing-filter-btn').forEach(btn => {
-                btn.classList.remove('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
                 if (!btn.textContent.includes('관심 공고') && !btn.textContent.includes('신청완료')) {
-                    btn.classList.add('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
+                    btn.className = 'housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0';
                 }
             });
-            if (el) {
-                el.classList.remove('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
-                el.classList.add('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
+            if (el && !el.textContent.includes('관심 공고') && !el.textContent.includes('신청완료')) {
+                el.className = 'housing-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0071e3] text-white shrink-0';
             }
             renderHousing(district);
         }
@@ -1434,26 +1523,22 @@
         function setProgramRegion(region, el) {
             currentProgramRegion = region;
             document.querySelectorAll('.prog-region-btn').forEach(btn => {
-                btn.classList.remove('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
-                btn.classList.add('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
+                btn.className = 'prog-region-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0';
             });
             if (el) {
-                el.classList.remove('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
-                el.classList.add('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
+                el.className = 'prog-region-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0071e3] text-white shrink-0';
             }
             renderPrograms();
         }
 
         function filterPrograms(category, el) {
             document.querySelectorAll('.prog-filter-btn').forEach(btn => {
-                btn.classList.remove('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
                 if (!btn.textContent.includes('관심 사업') && !btn.textContent.includes('신청완료')) {
-                    btn.classList.add('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
+                    btn.className = 'prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] shrink-0';
                 }
             });
-            if (el) {
-                el.classList.remove('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
-                el.classList.add('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
+            if (el && !el.textContent.includes('관심 사업') && !el.textContent.includes('신청완료')) {
+                el.className = 'prog-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0071e3] text-white shrink-0';
             }
             renderPrograms(category);
         }
