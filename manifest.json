@@ -1,0 +1,25 @@
+{
+  "name": "REVI HUB · Personal Intelligence OS",
+  "short_name": "REVI HUB",
+  "description": "부산 청년 맞춤형 주거 공고, 지원사업, 금융·고정비 및 데일리 브리핑 허브",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./revi-hub-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./revi-hub-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
