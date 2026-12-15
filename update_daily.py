@@ -121,7 +121,7 @@ def fetch_daily_hub_data():
     try:
         # 1차 시도: Google Search 실시간 그라운딩 포함 호출
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.5-flash-lite",
             contents=prompt,
             config=types.GenerateContentConfig(
                 tools=[{"google_search": {}}],
@@ -132,7 +132,7 @@ def fetch_daily_hub_data():
         print(f"Google Search 그라운딩 호출 실패({search_err}), 기본 JSON 생성 모드로 전환합니다.")
         # 2차 시도(폴백): 무료 티어 검색 제한 시 일반 JSON 생성 모드
         response = client.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.5-flash-lite",
             contents=prompt,
             config=types.GenerateContentConfig(
                 response_mime_type="application/json",
