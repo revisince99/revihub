@@ -1,4 +1,12 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#f5f5f7">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>REVI HUB · Personal Intelligence OS</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Pretendard Font -->
@@ -9,6 +17,10 @@
         :root {
             --safe-bottom: env(safe-area-inset-bottom, 0px);
         }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', system-ui, Roboto, sans-serif;
             background-color: #f5f5f7;
@@ -17,7 +29,7 @@
             font-feature-settings: "tnum";
             -webkit-font-smoothing: antialiased;
             -webkit-tap-highlight-color: transparent;
-            padding-bottom: calc(80px + var(--safe-bottom));
+            padding-bottom: calc(84px + var(--safe-bottom));
         }
         @media (min-width: 768px) {
             body {
@@ -32,40 +44,42 @@
 
         .tab-content {
             display: none;
-            animation: appleFade 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: appleFade 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .tab-content.active {
             display: block;
         }
         @keyframes appleFade {
-            from { opacity: 0; transform: translateY(8px) scale(0.995); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .apple-glass {
-            background: rgba(255, 255, 255, 0.78);
+            background: rgba(255, 255, 255, 0.82);
             backdrop-filter: saturate(180%) blur(20px);
             -webkit-backdrop-filter: saturate(180%) blur(20px);
         }
         .apple-bottom-dock {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: saturate(180%) blur(24px);
             -webkit-backdrop-filter: saturate(180%) blur(24px);
             padding-bottom: var(--safe-bottom);
         }
         .tesla-cockpit {
             background: linear-gradient(145deg, #161618 0%, #0a0a0c 100%);
-            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.22);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.22);
         }
         .bento-card {
             background: #ffffff;
             border: 1px solid rgba(0, 0, 0, 0.06);
-            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.02);
-            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease, border-color 0.22s ease;
         }
-        .bento-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.07);
-            border-color: rgba(0, 0, 0, 0.12);
+        @media (hover: hover) {
+            .bento-card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 14px 30px -10px rgba(0, 0, 0, 0.07);
+                border-color: rgba(0, 0, 0, 0.12);
+            }
         }
         .pill-segment {
             background: #e8e8ed;
@@ -81,8 +95,8 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-14 sm:h-16">
                 <!-- 미니멀 워드마크 -->
-                <div onclick="switchTab('tab0')" class="cursor-pointer flex items-center gap-3 group">
-                    <div class="w-8 h-8 rounded-xl bg-[#1d1d1f] flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform">
+                <div onclick="switchTab('tab0')" class="cursor-pointer flex items-center gap-2.5 group">
+                    <div class="w-8 h-8 rounded-xl bg-[#1d1d1f] flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform shrink-0">
                         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
                         </svg>
@@ -115,16 +129,16 @@
                 </nav>
 
                 <!-- 우측 액션 -->
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-1.5 sm:gap-2">
                     <div class="hidden xl:flex items-center gap-1.5 text-[11px] text-[#6e6e73] mr-1">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                        <span id="last-sync-time">2026.12.15 08:00</span>
+                        <span id="last-sync-time">2026.12.16 08:00</span>
                     </div>
-                    <button onclick="openAppGuideModal()" class="px-3 py-1.5 bg-black/[0.04] hover:bg-black/[0.08] text-[#1d1d1f] text-xs font-medium rounded-full transition inline-flex items-center gap-1.5">
+                    <button onclick="openAppGuideModal()" class="p-2 sm:px-3 sm:py-1.5 bg-black/[0.04] hover:bg-black/[0.08] text-[#1d1d1f] text-xs font-medium rounded-full transition inline-flex items-center gap-1.5" title="앱 설치 안내">
                         <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">App 설치</span>
                     </button>
-                    <button onclick="dailySync()" class="px-3.5 py-1.5 bg-[#0071e3] hover:bg-[#0077ed] active:scale-95 text-white text-xs font-medium rounded-full transition inline-flex items-center gap-1.5">
+                    <button onclick="dailySync()" class="px-3 py-1.5 bg-[#0071e3] hover:bg-[#0077ed] active:scale-95 text-white text-xs font-medium rounded-full transition inline-flex items-center gap-1.5">
                         <i data-lucide="refresh-cw" class="w-3 h-3"></i>
                         <span>최신화</span>
                     </button>
@@ -134,26 +148,26 @@
     </header>
 
     <!-- 메인 컨텐츠 컨테이너 -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-9">
 
         <!-- ===================================================================== -->
         <!-- TAB 00: OVERVIEW (Tesla Cockpit + Apple Bento Grid) -->
         <!-- ===================================================================== -->
-        <section id="tab0" class="tab-content active space-y-6">
+        <section id="tab0" class="tab-content active space-y-5 sm:space-y-6">
             <!-- Tesla Cockpit Style Telemetry Banner -->
-            <div class="tesla-cockpit text-white rounded-[28px] p-6 sm:p-8 border border-white/10 relative overflow-hidden">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-white/10">
+            <div class="tesla-cockpit text-white rounded-[24px] sm:rounded-[28px] p-5 sm:p-8 border border-white/10 relative overflow-hidden">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-5 sm:pb-6 border-b border-white/10">
                     <div>
-                        <div class="inline-flex items-center gap-2 text-[11px] font-medium text-[#86868b] tracking-wider uppercase mb-2">
+                        <div class="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-medium text-[#86868b] tracking-wider uppercase mb-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-[#30d158]"></span>
                             <span>DAILY TELEMETRY · BUSAN</span>
                         </div>
-                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-white">Good Morning. 오늘의 브리핑</h2>
-                        <p class="text-xs sm:text-sm text-[#a1a1a6] mt-1.5">부산 주거 공고, 지원사업 현황 및 디브이컴퍼니 출근 텔레메트리</p>
+                        <h2 class="text-xl sm:text-3xl font-bold tracking-tight text-white">Good Morning. 오늘의 브리핑</h2>
+                        <p class="text-xs sm:text-sm text-[#a1a1a6] mt-1">부산 주거 공고, 지원사업 현황 및 디브이컴퍼니 출근 텔레메트리</p>
                     </div>
 
-                    <!-- Tesla Navigation Route Bar -->
-                    <div onclick="switchTab('tab4')" class="cursor-pointer bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 rounded-2xl p-4 min-w-[280px] sm:min-w-[340px] transition">
+                    <!-- Tesla Navigation Route Bar (모바일 폭 대응 w-full) -->
+                    <div onclick="switchTab('tab4')" class="cursor-pointer bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 rounded-2xl p-3.5 sm:p-4 w-full lg:w-auto lg:min-w-[340px] transition">
                         <div class="flex items-center justify-between text-[11px] text-[#a1a1a6] mb-2">
                             <span>감만동 석포로 34</span>
                             <span class="text-[#30d158] font-semibold">38 min · 정상</span>
@@ -164,91 +178,91 @@
                         </div>
                         <div class="flex items-center justify-between text-[11px] text-white/90 font-medium mt-2">
                             <span>감만동 버스 → 1호선 연산역</span>
-                            <span class="text-[#86868b]">8°C 맑음 →</span>
+                            <span id="cockpit-weather-mini" class="text-[#86868b]">8°C 맑음 →</span>
                         </div>
                     </div>
                 </div>
 
-                <!-- 4대 핵심 메트릭 (Apple Style Clean Numbers) -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-6">
-                    <div onclick="switchTab('tab1')" class="cursor-pointer group">
+                <!-- 4대 핵심 메트릭 (모바일 2열 그리드 최적화) -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 pt-5 sm:pt-6">
+                    <div onclick="switchTab('tab1')" class="cursor-pointer group bg-white/[0.03] sm:bg-transparent p-3 sm:p-0 rounded-2xl">
                         <span class="text-[11px] font-medium text-[#86868b] block">01. 주거/부동산</span>
-                        <p class="text-xl sm:text-2xl font-bold text-white mt-1 group-hover:text-[#0a84ff] transition" id="home-housing-stat">관심 1 · 신청 0</p>
-                        <span class="text-[11px] text-[#ff453a] font-medium mt-1 block">대연동 매입임대 D-4</span>
+                        <p class="text-base sm:text-2xl font-bold text-white mt-1 group-hover:text-[#0a84ff] transition" id="home-housing-stat">관심 1 · 신청 0</p>
+                        <span class="text-[11px] text-[#ff453a] font-medium mt-1 block truncate">대연동 매입임대 D-4</span>
                     </div>
 
-                    <div onclick="switchTab('tab2')" class="cursor-pointer group">
+                    <div onclick="switchTab('tab2')" class="cursor-pointer group bg-white/[0.03] sm:bg-transparent p-3 sm:p-0 rounded-2xl">
                         <span class="text-[11px] font-medium text-[#86868b] block">02. 지원사업</span>
-                        <p class="text-xl sm:text-2xl font-bold text-white mt-1 group-hover:text-[#30d158] transition" id="home-prog-stat">관심 2 · 신청 1</p>
-                        <span class="text-[11px] text-[#a1a1a6] mt-1 block">기쁨두배통장 · K-패스</span>
+                        <p class="text-base sm:text-2xl font-bold text-white mt-1 group-hover:text-[#30d158] transition" id="home-prog-stat">관심 2 · 신청 1</p>
+                        <span class="text-[11px] text-[#a1a1a6] mt-1 block truncate">기쁨두배통장 · K-패스</span>
                     </div>
 
-                    <div onclick="switchTab('tab3')" class="cursor-pointer group">
+                    <div onclick="switchTab('tab3')" class="cursor-pointer group bg-white/[0.03] sm:bg-transparent p-3 sm:p-0 rounded-2xl">
                         <span class="text-[11px] font-medium text-[#86868b] block">03. 월 고정지출</span>
-                        <p class="text-xl sm:text-2xl font-bold text-white mt-1 group-hover:text-[#ffd60a] transition" id="home-fixed-stat">533,800원</p>
-                        <span class="text-[11px] text-[#30d158] mt-1 block">연 154,800원 방어중</span>
+                        <p class="text-base sm:text-2xl font-bold text-white mt-1 group-hover:text-[#ffd60a] transition" id="home-fixed-stat">533,800원</p>
+                        <span class="text-[11px] text-[#30d158] mt-1 block truncate">연 154,800원 방어중</span>
                     </div>
 
-                    <div onclick="switchTab('tab4')" class="cursor-pointer group">
+                    <div onclick="switchTab('tab4')" class="cursor-pointer group bg-white/[0.03] sm:bg-transparent p-3 sm:p-0 rounded-2xl">
                         <span class="text-[11px] font-medium text-[#86868b] block">MARKET INDEX</span>
-                        <p id="home-market-usd" class="text-xl sm:text-2xl font-bold text-white mt-1 group-hover:text-[#64d2ff] transition">1,392.5원</p>
-                        <span id="home-market-sub" class="text-[11px] text-[#a1a1a6] mt-1 block">KOSPI 2,540 ▲ · NASDAQ ▲</span>
+                        <p id="home-market-usd" class="text-base sm:text-2xl font-bold text-white mt-1 group-hover:text-[#64d2ff] transition">1,392.5원</p>
+                        <span id="home-market-sub" class="text-[11px] text-[#a1a1a6] mt-1 block truncate">KOSPI 2,540 · NASDAQ</span>
                     </div>
                 </div>
             </div>
 
             <!-- Bento Grid Row 1: 일일 최신화 신규 등록 피드 -->
-            <div class="bento-card rounded-[26px] p-6">
-                <div class="flex items-center justify-between mb-5">
+            <div class="bento-card rounded-[24px] sm:rounded-[26px] p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4 sm:mb-5">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-[#0071e3]"></span>
-                            <h3 class="text-base font-bold text-[#1d1d1f]">신규 업데이트 피드</h3>
+                            <h3 class="text-sm sm:text-base font-bold text-[#1d1d1f]">신규 업데이트 피드</h3>
                             <span id="nav-new-badge" class="px-2 py-0.5 text-[10px] font-semibold bg-[#f5f5f7] text-[#1d1d1f] rounded-full">3건</span>
                         </div>
                         <p class="text-xs text-[#86868b] mt-0.5">최신 동기화된 주거 공고 및 지원사업 항목입니다.</p>
                     </div>
-                    <button onclick="resetLocalData()" class="text-[11px] font-medium text-[#86868b] hover:text-[#1d1d1f] transition">초기화</button>
+                    <button onclick="resetLocalData()" class="text-[11px] font-medium text-[#86868b] hover:text-[#1d1d1f] transition shrink-0">초기화</button>
                 </div>
-                <div id="daily-new-feed" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+                <div id="daily-new-feed" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4"></div>
             </div>
 
             <!-- Bento Grid Row 2: 마감 임박 & 출근 동선 요약 -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-7 bento-card rounded-[26px] p-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+                <div class="lg:col-span-7 bento-card rounded-[24px] sm:rounded-[26px] p-5 sm:p-6">
                     <div class="flex items-center justify-between mb-4">
-                        <h3 class="text-base font-bold text-[#1d1d1f]">마감 임박 리스트</h3>
+                        <h3 class="text-sm sm:text-base font-bold text-[#1d1d1f]">마감 임박 리스트</h3>
                         <button onclick="switchTab('tab1')" class="text-xs font-medium text-[#0071e3] hover:underline">전체 보기</button>
                     </div>
                     <div id="home-urgent-list" class="divide-y divide-black/[0.05]"></div>
                 </div>
 
-                <div class="lg:col-span-5 bento-card rounded-[26px] p-6 flex flex-col justify-between space-y-5">
+                <div class="lg:col-span-5 bento-card rounded-[24px] sm:rounded-[26px] p-5 sm:p-6 flex flex-col justify-between space-y-4 sm:space-y-5">
                     <div>
-                        <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-base font-bold text-[#1d1d1f]">디브이컴퍼니 출근 콕핏</h3>
+                        <div class="flex items-center justify-between mb-3.5">
+                            <h3 class="text-sm sm:text-base font-bold text-[#1d1d1f]">디브이컴퍼니 출근 콕핏</h3>
                             <button onclick="switchTab('tab4')" class="text-xs font-medium text-[#0071e3] hover:underline">경로 상세</button>
                         </div>
-                        <div class="p-4 rounded-2xl bg-[#f5f5f7] space-y-2 text-xs">
-                            <div class="flex items-center justify-between">
-                                <span class="font-semibold text-[#1d1d1f]">석포로 34 → 월드컵대로 36-1</span>
-                                <span class="text-emerald-600 font-semibold">정상 소통</span>
+                        <div class="p-3.5 sm:p-4 rounded-2xl bg-[#f5f5f7] space-y-2 text-xs">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-semibold text-[#1d1d1f] truncate">석포로 34 → 월드컵대로 36-1</span>
+                                <span class="text-emerald-600 font-semibold shrink-0">정상 소통</span>
                             </div>
                             <p class="text-[#6e6e73] leading-relaxed">• 감만동 버스 → 1호선 환승 → 연산역 7번출구 도보 6분 (38분)</p>
                             <p class="text-[#6e6e73] leading-relaxed">• 황령터널 · 연산교차로 자차 이동 시 약 26분 소요</p>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-3 gap-2.5 text-center">
-                        <div class="p-3 rounded-2xl bg-[#f5f5f7]">
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="p-2.5 sm:p-3 rounded-2xl bg-[#f5f5f7]">
                             <span class="text-[10px] text-[#86868b] block">USD/KRW</span>
                             <span id="home-mini-usd" class="text-xs font-bold text-[#1d1d1f] mt-0.5 block">1,392.5</span>
                         </div>
-                        <div class="p-3 rounded-2xl bg-[#f5f5f7]">
+                        <div class="p-2.5 sm:p-3 rounded-2xl bg-[#f5f5f7]">
                             <span class="text-[10px] text-[#86868b] block">KOSPI</span>
                             <span id="home-mini-kospi" class="text-xs font-bold text-emerald-600 mt-0.5 block">2,540.18</span>
                         </div>
-                        <div class="p-3 rounded-2xl bg-[#f5f5f7]">
+                        <div class="p-2.5 sm:p-3 rounded-2xl bg-[#f5f5f7]">
                             <span class="text-[10px] text-[#86868b] block">NASDAQ</span>
                             <span id="home-mini-nasdaq" class="text-xs font-bold text-emerald-600 mt-0.5 block">19,840</span>
                         </div>
@@ -260,28 +274,28 @@
         <!-- ===================================================================== -->
         <!-- TAB 01: 주거/부동산 공고 -->
         <!-- ===================================================================== -->
-        <section id="tab1" class="tab-content space-y-5">
-            <div class="bento-card p-6 rounded-[26px] flex flex-col gap-4">
+        <section id="tab1" class="tab-content space-y-4 sm:space-y-5">
+            <div class="bento-card p-5 sm:p-6 rounded-[24px] sm:rounded-[26px] flex flex-col gap-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <h2 class="text-xl font-bold text-[#1d1d1f]">부산 공공임대 · 행복주택</h2>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="text-lg sm:text-xl font-bold text-[#1d1d1f]">부산 공공임대 · 행복주택</h2>
                             <span class="text-xs font-medium text-[#86868b]">관심 <strong class="text-[#1d1d1f]" id="saved-housing-count">1</strong> · 신청완료 <strong class="text-emerald-600" id="applied-housing-count">0</strong></span>
                         </div>
                         <p class="text-xs text-[#86868b] mt-1">LH 청약플러스 및 부산도시공사(BMC)의 부산 전 지역구 청년 주거 공고</p>
                     </div>
                     <div class="flex items-center gap-2 self-start sm:self-auto">
-                        <button onclick="filterHousing('SAVED')" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition inline-flex items-center gap-1.5">
+                        <button onclick="filterHousing('SAVED')" class="housing-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition inline-flex items-center gap-1.5">
                             <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-500"></i>
                             <span>관심 공고</span>
                         </button>
-                        <button onclick="filterHousing('APPLIED')" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition inline-flex items-center gap-1.5">
+                        <button onclick="filterHousing('APPLIED')" class="housing-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition inline-flex items-center gap-1.5">
                             <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
                             <span>신청완료</span>
                         </button>
                     </div>
                 </div>
-                <!-- 지역구 필터 -->
+                <!-- 지역구 필터 (가로 스와이프) -->
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-3 border-t border-black/[0.05]">
                     <button onclick="filterHousing('ALL')" class="housing-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shrink-0 transition">부산 전체</button>
                     <button onclick="filterHousing('남구')" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">남구</button>
@@ -295,13 +309,13 @@
             </div>
 
             <!-- 유형/기관/검색 바 -->
-            <div class="bento-card p-4 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-1.5">
-                    <button onclick="setHousingType('ALL')" class="housing-type-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white transition">전체 유형</button>
-                    <button onclick="setHousingType('매입임대')" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] transition">청년 매입임대</button>
-                    <button onclick="setHousingType('행복주택')" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] transition">행복주택</button>
-                    <button onclick="setHousingType('전세임대')" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] transition">전세임대</button>
-                    <select id="housing-org-select" onchange="renderHousing()" class="px-3.5 py-1.5 bg-[#f5f5f7] rounded-full text-xs font-medium text-[#1d1d1f] focus:outline-none">
+            <div class="bento-card p-3.5 sm:p-4 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                    <button onclick="setHousingType('ALL')" class="housing-type-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shrink-0 transition">전체 유형</button>
+                    <button onclick="setHousingType('매입임대')" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">청년 매입임대</button>
+                    <button onclick="setHousingType('행복주택')" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">행복주택</button>
+                    <button onclick="setHousingType('전세임대')" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">전세임대</button>
+                    <select id="housing-org-select" onchange="renderHousing()" class="px-3.5 py-1.5 bg-[#f5f5f7] rounded-full text-xs font-medium text-[#1d1d1f] shrink-0 focus:outline-none">
                         <option value="ALL">전체 기관 (LH + BMC)</option>
                         <option value="LH">LH 한국토지주택공사</option>
                         <option value="BMC">부산도시공사(BMC)</option>
@@ -319,22 +333,22 @@
         <!-- ===================================================================== -->
         <!-- TAB 02: 지원사업 (부산 + 전국 통합) -->
         <!-- ===================================================================== -->
-        <section id="tab2" class="tab-content space-y-5">
-            <div class="bento-card p-6 rounded-[26px] flex flex-col gap-4">
+        <section id="tab2" class="tab-content space-y-4 sm:space-y-5">
+            <div class="bento-card p-5 sm:p-6 rounded-[24px] sm:rounded-[26px] flex flex-col gap-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <h2 class="text-xl font-bold text-[#1d1d1f]">부산 · 전국 지원사업</h2>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="text-lg sm:text-xl font-bold text-[#1d1d1f]">부산 · 전국 지원사업</h2>
                             <span class="text-xs font-medium text-[#86868b]">관심 <strong class="text-[#1d1d1f]" id="saved-prog-count">2</strong> · 신청완료 <strong class="text-emerald-600" id="applied-prog-count">1</strong></span>
                         </div>
                         <p class="text-xs text-[#86868b] mt-1">자산형성·생활비·직무교육·문화바우처 등 신청 가능한 지원사업 트래커</p>
                     </div>
                     <div class="flex items-center gap-2 self-start sm:self-auto">
-                        <button onclick="filterPrograms('SAVED')" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition inline-flex items-center gap-1.5">
+                        <button onclick="filterPrograms('SAVED')" class="prog-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition inline-flex items-center gap-1.5">
                             <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-500"></i>
                             <span>관심 사업</span>
                         </button>
-                        <button onclick="filterPrograms('APPLIED')" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition inline-flex items-center gap-1.5">
+                        <button onclick="filterPrograms('APPLIED')" class="prog-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition inline-flex items-center gap-1.5">
                             <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
                             <span>신청완료</span>
                         </button>
@@ -349,11 +363,11 @@
                 </div>
             </div>
 
-            <div class="bento-card p-4 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-3">
-                <div class="flex flex-wrap items-center gap-1.5">
-                    <button onclick="setProgramRegion('ALL')" class="prog-region-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white transition">전체 (부산+전국)</button>
-                    <button onclick="setProgramRegion('부산')" class="prog-region-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] transition">부산 지역한정</button>
-                    <button onclick="setProgramRegion('전국')" class="prog-region-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] transition">전국 공통</button>
+            <div class="bento-card p-3.5 sm:p-4 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-3">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                    <button onclick="setProgramRegion('ALL')" class="prog-region-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shrink-0 transition">전체 (부산+전국)</button>
+                    <button onclick="setProgramRegion('부산')" class="prog-region-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">부산 지역한정</button>
+                    <button onclick="setProgramRegion('전국')" class="prog-region-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">전국 공통</button>
                 </div>
                 <div class="relative w-full md:w-64">
                     <input type="text" id="program-search" oninput="renderPrograms()" placeholder="지원사업명·혜택 검색..." class="w-full pl-3.5 pr-8 py-2 bg-[#f5f5f7] rounded-full text-xs text-[#1d1d1f] placeholder-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#0071e3]">
@@ -367,10 +381,10 @@
         <!-- ===================================================================== -->
         <!-- TAB 03: 실용 금융·절세 & 고정비 방어 -->
         <!-- ===================================================================== -->
-        <section id="tab3" class="tab-content space-y-6">
+        <section id="tab3" class="tab-content space-y-5 sm:space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 <!-- 1. 연봉 실수령 & 연말정산 카드 문턱 -->
-                <div class="bento-card p-6 rounded-[26px] flex flex-col justify-between">
+                <div class="bento-card p-5 sm:p-6 rounded-[24px] sm:rounded-[26px] flex flex-col justify-between">
                     <div>
                         <span class="text-[11px] font-semibold text-[#0071e3]">연말정산 카드 문턱 (25%)</span>
                         <h3 class="text-base font-bold text-[#1d1d1f] mt-1">신용카드 최저사용액 & 실수령</h3>
@@ -393,7 +407,7 @@
                 </div>
 
                 <!-- 2. 전세대출 이자 비교 -->
-                <div class="bento-card p-6 rounded-[26px] flex flex-col justify-between">
+                <div class="bento-card p-5 sm:p-6 rounded-[24px] sm:rounded-[26px] flex flex-col justify-between">
                     <div>
                         <span class="text-[11px] font-semibold text-emerald-600">주거비 비교 계산기</span>
                         <h3 class="text-base font-bold text-[#1d1d1f] mt-1">전세대출 월 이자 vs 일반 대출</h3>
@@ -416,7 +430,7 @@
                 </div>
 
                 <!-- 3. K-패스 교통비 환급 -->
-                <div class="bento-card p-6 rounded-[26px] flex flex-col justify-between">
+                <div class="bento-card p-5 sm:p-6 rounded-[24px] sm:rounded-[26px] flex flex-col justify-between">
                     <div>
                         <span class="text-[11px] font-semibold text-[#0071e3]">청년 대중교통 30% 환급</span>
                         <h3 class="text-base font-bold text-[#1d1d1f] mt-1">출퇴근 교통비 K-패스 환급</h3>
@@ -440,19 +454,19 @@
             </div>
 
             <!-- 하단 2단: 고정비 트래커 + 절세 체크리스트 -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-7 bento-card p-6 rounded-[26px]">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+                <div class="lg:col-span-7 bento-card p-5 sm:p-6 rounded-[24px] sm:rounded-[26px]">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 mb-5">
                         <div>
                             <h3 class="text-base font-bold text-[#1d1d1f]">월 고정지출 & 구독 방어</h3>
                             <p class="text-xs text-[#86868b] mt-0.5">월세·통신비·구독료를 통합 관리하고 불필요한 지출을 차단합니다.</p>
                         </div>
-                        <div class="flex items-center gap-2.5 shrink-0">
-                            <div class="bg-[#f5f5f7] px-3.5 py-2 rounded-2xl text-right">
+                        <div class="flex items-center gap-2 shrink-0">
+                            <div class="bg-[#f5f5f7] px-3 py-2 rounded-2xl text-right">
                                 <span class="text-[10px] text-[#86868b] block">연간 방어액</span>
                                 <span id="saved-sub-cost" class="text-xs font-bold text-emerald-600">154,800원</span>
                             </div>
-                            <div class="bg-[#1d1d1f] text-white px-4 py-2 rounded-2xl text-right">
+                            <div class="bg-[#1d1d1f] text-white px-3.5 py-2 rounded-2xl text-right">
                                 <span class="text-[10px] text-[#a1a1a6] block">월 총 고정비</span>
                                 <span id="total-sub-cost" class="text-sm font-bold text-white">0원</span>
                             </div>
@@ -468,7 +482,7 @@
                             <option value="OTT/멤버십">OTT/멤버십</option>
                         </select>
                         <input type="number" id="sub-price" placeholder="월 결제액 (원)" required class="sm:col-span-3 px-3 py-2 bg-white rounded-xl text-xs focus:outline-none">
-                        <button type="submit" class="sm:col-span-2 bg-[#0071e3] hover:bg-[#0077ed] text-white font-semibold text-xs py-2 px-3 rounded-xl transition flex items-center justify-center gap-1">
+                        <button type="submit" class="sm:col-span-2 bg-[#0071e3] hover:bg-[#0077ed] text-white font-semibold text-xs py-2.5 px-3 rounded-xl transition flex items-center justify-center gap-1">
                             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                             <span>추가</span>
                         </button>
@@ -477,7 +491,7 @@
                     <div id="subscription-list" class="space-y-2"></div>
                 </div>
 
-                <div class="lg:col-span-5 bento-card p-6 rounded-[26px] flex flex-col justify-between">
+                <div class="lg:col-span-5 bento-card p-5 sm:p-6 rounded-[24px] sm:rounded-[26px] flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-4">
                             <div>
@@ -499,10 +513,10 @@
         <!-- ===================================================================== -->
         <!-- TAB 04: 데일리 모닝 브리핑 -->
         <!-- ===================================================================== -->
-        <section id="tab4" class="tab-content space-y-6">
+        <section id="tab4" class="tab-content space-y-5 sm:space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                 <!-- 날씨 콕핏 카드 -->
-                <div class="lg:col-span-4 tesla-cockpit text-white p-6 rounded-[26px] flex flex-col justify-between">
+                <div class="lg:col-span-4 tesla-cockpit text-white p-5 sm:p-6 rounded-[24px] sm:rounded-[26px] flex flex-col justify-between">
                     <div class="flex justify-between items-start">
                         <div>
                             <span class="text-[11px] font-medium text-[#86868b]">BUSAN WEATHER</span>
@@ -511,21 +525,21 @@
                         </div>
                         <i data-lucide="sun" class="w-8 h-8 text-[#ffd60a]"></i>
                     </div>
-                    <div id="briefing-weather-tips" class="mt-6 pt-4 border-t border-white/10 space-y-1 text-xs text-[#a1a1a6]">
+                    <div id="briefing-weather-tips" class="mt-5 pt-4 border-t border-white/10 space-y-1 text-xs text-[#a1a1a6]">
                         <p>• 코트 또는 경량패딩 레이어드 권장</p>
                         <p>• 퇴근 시간대(18~20시) 강수 확률 0%</p>
                     </div>
                 </div>
 
                 <!-- 감만동 석포로 34 ↔ 디브이컴퍼니 출근길 -->
-                <div class="lg:col-span-8 bento-card p-6 rounded-[26px] flex flex-col justify-between">
+                <div class="lg:col-span-8 bento-card p-5 sm:p-6 rounded-[24px] sm:rounded-[26px] flex flex-col justify-between">
                     <div>
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-3">
                             <div>
                                 <span class="text-[11px] font-semibold text-[#0071e3]">COMMUTE TELEMETRY</span>
-                                <h3 class="text-base font-bold text-[#1d1d1f] mt-0.5">감만동 석포로 34 ↔ 디브이컴퍼니 (월드컵대로 36-1)</h3>
+                                <h3 class="text-sm sm:text-base font-bold text-[#1d1d1f] mt-0.5">감만동 석포로 34 ↔ 디브이컴퍼니 (월드컵대로 36-1)</h3>
                             </div>
-                            <div class="flex items-center gap-1.5">
+                            <div class="flex items-center gap-1.5 self-start sm:self-auto">
                                 <a href="https://map.naver.com/p/directions/14368356.7116895,4181938.2856162,%EB%B6%80%EC%82%B0%20%EB%82%A8%EA%B5%AC%20%EC%84%9D%ED%8F%AC%EB%A1%9C%2034,,ADDRESS_POI/14369191.5648446,4189143.6584512,%EB%B6%80%EC%82%B0%20%EC%97%B0%EC%A0%9C%EA%B5%AC%20%EC%9B%94%EB%93%9C%EC%BB%B5%EB%8C%80%EB%A1%9C%2036-1,,ADDRESS_POI/-/transit" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-semibold rounded-full transition inline-flex items-center gap-1">
                                     <span>네이버 길찾기</span>
                                     <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
@@ -537,10 +551,10 @@
                             </div>
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-1.5 mb-3 pt-3 border-t border-black/[0.05]">
-                            <button onclick="switchCommute('namgu')" id="commute-namgu" class="px-3.5 py-1.5 text-xs font-semibold bg-[#1d1d1f] text-white rounded-full transition">버스+지하철 환승</button>
-                            <button onclick="switchCommute('seomyeon')" id="commute-seomyeon" class="px-3.5 py-1.5 text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] rounded-full transition">자차 · 택시 (황령터널)</button>
-                            <button onclick="switchCommute('haeundae')" id="commute-haeundae" class="px-3.5 py-1.5 text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] rounded-full transition">퇴근길 역방향</button>
+                        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mb-3 pt-3 border-t border-black/[0.05]">
+                            <button onclick="switchCommute('namgu')" id="commute-namgu" class="px-3.5 py-1.5 text-xs font-semibold bg-[#1d1d1f] text-white rounded-full shrink-0 transition">버스+지하철 환승</button>
+                            <button onclick="switchCommute('seomyeon')" id="commute-seomyeon" class="px-3.5 py-1.5 text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] rounded-full shrink-0 transition">자차 · 택시 (황령터널)</button>
+                            <button onclick="switchCommute('haeundae')" id="commute-haeundae" class="px-3.5 py-1.5 text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] rounded-full shrink-0 transition">퇴근길 역방향</button>
                         </div>
 
                         <div id="commute-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -549,34 +563,34 @@
             </div>
 
             <!-- 1분 경제 지표 & 핵심 뉴스 -->
-            <div class="bento-card p-6 rounded-[26px] space-y-5">
+            <div class="bento-card p-5 sm:p-6 rounded-[24px] sm:rounded-[26px] space-y-5">
                 <div class="flex items-center justify-between">
                     <div>
                         <h3 class="text-base font-bold text-[#1d1d1f]">시장 지표 & 아침 핵심 브리핑</h3>
                         <p class="text-xs text-[#86868b] mt-0.5">출근길 1분 핵심 요약</p>
                     </div>
-                    <span id="briefing-sync-label" class="text-xs text-[#86868b]">08:00 기준</span>
+                    <span id="briefing-sync-label" class="text-xs text-[#86868b]">자동 동기화</span>
                 </div>
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <div class="p-4 rounded-2xl bg-[#f5f5f7]">
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-[#f5f5f7]">
                         <span class="text-[11px] text-[#86868b] block">USD / KRW</span>
-                        <span id="briefing-usd-val" class="text-lg font-bold text-[#1d1d1f] mt-0.5 block">1,392.5원</span>
+                        <span id="briefing-usd-val" class="text-base sm:text-lg font-bold text-[#1d1d1f] mt-0.5 block">1,392.5원</span>
                         <span id="briefing-usd-diff" class="text-[11px] font-semibold text-rose-500">▲ 3.2원</span>
                     </div>
-                    <div class="p-4 rounded-2xl bg-[#f5f5f7]">
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-[#f5f5f7]">
                         <span class="text-[11px] text-[#86868b] block">KOSPI</span>
-                        <span id="briefing-kospi-val" class="text-lg font-bold text-[#1d1d1f] mt-0.5 block">2,540.18</span>
+                        <span id="briefing-kospi-val" class="text-base sm:text-lg font-bold text-[#1d1d1f] mt-0.5 block">2,540.18</span>
                         <span id="briefing-kospi-diff" class="text-[11px] font-semibold text-emerald-600">▲ 0.65%</span>
                     </div>
-                    <div class="p-4 rounded-2xl bg-[#f5f5f7]">
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-[#f5f5f7]">
                         <span class="text-[11px] text-[#86868b] block">NASDAQ</span>
-                        <span id="briefing-nasdaq-val" class="text-lg font-bold text-[#1d1d1f] mt-0.5 block">19,840.50</span>
+                        <span id="briefing-nasdaq-val" class="text-base sm:text-lg font-bold text-[#1d1d1f] mt-0.5 block">19,840.50</span>
                         <span id="briefing-nasdaq-diff" class="text-[11px] font-semibold text-emerald-600">▲ 1.12%</span>
                     </div>
-                    <div class="p-4 rounded-2xl bg-[#f5f5f7]">
+                    <div class="p-3.5 sm:p-4 rounded-2xl bg-[#f5f5f7]">
                         <span class="text-[11px] text-[#86868b] block">한국 기준금리</span>
-                        <span id="briefing-rate-val" class="text-lg font-bold text-[#1d1d1f] mt-0.5 block">3.00%</span>
+                        <span id="briefing-rate-val" class="text-base sm:text-lg font-bold text-[#1d1d1f] mt-0.5 block">3.00%</span>
                         <span id="briefing-rate-diff" class="text-[11px] text-[#86868b]">동결 유지</span>
                     </div>
                 </div>
@@ -603,7 +617,7 @@
 
     </main>
 
-    <!-- 모바일 전용 Apple Style Bottom Dock -->
+    <!-- 모바일 전용 Apple Style Bottom Dock (S23+ 등 모든 스마트폰 하단 고정) -->
     <nav class="md:hidden fixed bottom-0 inset-x-0 apple-bottom-dock border-t border-black/[0.06] z-40 px-2 pt-1.5 pb-1.5">
         <div class="grid grid-cols-5 gap-1">
             <button onclick="switchTab('tab0')" id="m-btn-tab0" class="m-tab-btn active flex flex-col items-center justify-center py-1 text-[#0071e3] transition">
@@ -631,11 +645,11 @@
 
     <!-- 공고 상세 모달 -->
     <div id="detail-modal" class="fixed inset-0 bg-black/40 backdrop-blur-xs hidden items-center justify-center p-4 z-50" onclick="closeDetailModal(event)">
-        <div class="bg-white rounded-[28px] max-w-lg w-full p-6 shadow-2xl border border-black/5 space-y-4" onclick="event.stopPropagation()">
+        <div class="bg-white rounded-[28px] max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-black/5 space-y-4" onclick="event.stopPropagation()">
             <div class="flex items-start justify-between gap-3">
                 <div>
                     <span id="modal-org" class="text-xs font-semibold text-[#0071e3]">기관명</span>
-                    <h3 id="modal-title" class="text-lg font-bold text-[#1d1d1f] mt-1 leading-snug">공고 제목</h3>
+                    <h3 id="modal-title" class="text-base sm:text-lg font-bold text-[#1d1d1f] mt-1 leading-snug">공고 제목</h3>
                 </div>
                 <button onclick="closeDetailModal()" class="p-1.5 text-[#86868b] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] rounded-full transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -666,10 +680,10 @@
 
     <!-- App 설치 가이드 모달 -->
     <div id="app-guide-modal" class="fixed inset-0 bg-black/40 backdrop-blur-xs hidden items-center justify-center p-4 z-50" onclick="closeAppGuideModal(event)">
-        <div class="bg-white rounded-[28px] max-w-md w-full p-6 shadow-2xl border border-black/5 space-y-4" onclick="event.stopPropagation()">
+        <div class="bg-white rounded-[28px] max-w-md w-full p-5 sm:p-6 shadow-2xl border border-black/5 space-y-4" onclick="event.stopPropagation()">
             <div class="flex items-start justify-between gap-3">
                 <div>
-                    <span class="text-[11px] font-semibold text-[#0071e3]">PWA & GITHUB PAGES</span>
+                    <span class="text-[11px] font-semibold text-[#0071e3]">GALAXY S23+ · HOME SCREEN APP</span>
                     <h3 class="text-base font-bold text-[#1d1d1f] mt-0.5">스마트폰 홈 화면 앱 설치 방법</h3>
                 </div>
                 <button onclick="closeAppGuideModal()" class="p-1.5 text-[#86868b] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] rounded-full transition">
@@ -678,13 +692,12 @@
             </div>
             <div class="space-y-3 text-xs text-[#6e6e73] bg-[#f5f5f7] p-4 rounded-2xl leading-relaxed">
                 <div>
-                    <p class="font-bold text-[#1d1d1f] mb-0.5">1. GitHub Pages 배포</p>
-                    <p>코드를 <code class="px-1.5 py-0.5 bg-white rounded text-[#0071e3] font-mono">index.html</code>로 저장소에 업로드 후 Settings → Pages에서 배포합니다.</p>
+                    <p class="font-bold text-[#1d1d1f] mb-0.5">• 갤럭시 S23+ (삼성 인터넷 / Chrome)</p>
+                    <p>우측 상단 또는 하단 메뉴(<strong>≡</strong> 또는 <strong>⋮</strong>) → <strong>'현재 페이지 추가'</strong> → <strong>'홈 화면'</strong> 또는 <strong>'앱 설치'</strong> 선택</p>
                 </div>
                 <div>
-                    <p class="font-bold text-[#1d1d1f] mb-0.5">2. 홈 화면에 추가</p>
-                    <p>• <strong>iOS Safari:</strong> 하단 공유(□↑) → <strong>'홈 화면에 추가'</strong></p>
-                    <p>• <strong>Android Chrome:</strong> 메뉴(⋮) → <strong>'앱 설치'</strong></p>
+                    <p class="font-bold text-[#1d1d1f] mb-0.5">• 아이폰 (Safari)</p>
+                    <p>하단 공유 버튼(<strong>□↑</strong>) → <strong>'홈 화면에 추가'</strong> 선택</p>
                 </div>
             </div>
             <div class="flex justify-end">
@@ -1084,7 +1097,6 @@
         let syncedOnce = false;
         let currentModalKeyword = '';
 
-        // LocalStorage 상태 로드
         function loadSavedState() {
             try {
                 const raw = localStorage.getItem('reviHubState_v1');
@@ -1128,9 +1140,7 @@
                     transit: document.getElementById('transit-cost-input')?.value || 65000
                 };
                 localStorage.setItem('reviHubState_v1', JSON.stringify(state));
-            } catch (e) {
-                // Storage quota exceeded ignore
-            }
+            } catch (e) {}
         }
 
         function resetLocalData() {
@@ -1154,9 +1164,6 @@
             showToast('초기 기본 데이터로 복원되었습니다.');
         }
 
-        // =========================================================================
-        // 2. 탭 전환 (Apple Pill Segment & Mobile Bottom Dock 동기화)
-        // =========================================================================
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
@@ -1190,7 +1197,7 @@
             const now = new Date();
             const hh = String(now.getHours()).padStart(2, '0');
             const mm = String(now.getMinutes()).padStart(2, '0');
-            document.getElementById('last-sync-time').textContent = `2026.12.15 ${hh}:${mm}`;
+            document.getElementById('last-sync-time').textContent = `2026.12.16 ${hh}:${mm}`;
 
             if (!syncedOnce) {
                 housingData.unshift(extraDailyUpdates[0].data);
@@ -1251,10 +1258,10 @@
             `).join('');
 
             const urgentItems = [
-                { tab: 'tab2', badge: 'D-3', title: programData[5].title, meta: '부산경제진흥원 · 교육비 전액무료' },
-                { tab: 'tab1', badge: 'D-4', title: housingData.find(h => h.id === 1).title, meta: '부산도시공사 · 남구 대연동' },
-                { tab: 'tab1', badge: 'D-6', title: housingData.find(h => h.id === 2).title, meta: 'LH · 연제구 연산역 도보 5분' },
-                { tab: 'tab2', badge: 'D-9', title: programData[2].title, meta: '국토교통부 · 월 최대 20만원 지원' }
+                { tab: 'tab2', badge: 'D-3', title: programData[5]?.title || '부산 청년 디지털 부트캠프', meta: '부산경제진흥원 · 교육비 전액무료' },
+                { tab: 'tab1', badge: 'D-4', title: (housingData.find(h => h.id === 1) || housingData[0]).title, meta: '부산도시공사 · 남구 대연동' },
+                { tab: 'tab1', badge: 'D-6', title: (housingData.find(h => h.id === 2) || housingData[1]).title, meta: 'LH · 연제구 연산역 도보 5분' },
+                { tab: 'tab2', badge: 'D-9', title: programData[2]?.title || '청년월세 한시 특별지원', meta: '국토교통부 · 월 최대 20만원 지원' }
             ];
 
             document.getElementById('home-urgent-list').innerHTML = urgentItems.map(u => `
@@ -1269,9 +1276,6 @@
             lucide.createIcons();
         }
 
-        // =========================================================================
-        // 3. TAB 01: 주거/부동산 공고 (Apple Minimal Card Style)
-        // =========================================================================
         let currentHousingFilter = 'ALL';
         let currentHousingType = 'ALL';
 
@@ -1326,7 +1330,7 @@
             }
 
             container.innerHTML = filtered.map(item => `
-                <div class="bento-card p-6 rounded-[26px] ${item.applied ? 'ring-1 ring-emerald-500/40' : ''} flex flex-col justify-between">
+                <div class="bento-card p-5 sm:p-6 rounded-[24px] sm:rounded-[26px] ${item.applied ? 'ring-1 ring-emerald-500/40' : ''} flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <div class="flex items-center gap-2 text-[11px] font-semibold">
@@ -1342,7 +1346,7 @@
                                 </button>
                             </div>
                         </div>
-                        <h3 class="text-base font-bold text-[#1d1d1f] leading-snug mb-2">${item.title}</h3>
+                        <h3 class="text-sm sm:text-base font-bold text-[#1d1d1f] leading-snug mb-2">${item.title}</h3>
                         <p class="text-xs text-[#6e6e73] mb-3">${item.station} · ${item.size}</p>
                         <div class="space-y-1.5 text-xs bg-[#f5f5f7] p-3.5 rounded-2xl">
                             <p class="text-[#6e6e73]"><span class="font-semibold text-[#1d1d1f]">자격:</span> ${item.target}</p>
@@ -1404,9 +1408,6 @@
             renderHousing(district);
         }
 
-        // =========================================================================
-        // 4. TAB 02: 지원사업 (Apple Minimal Card Style)
-        // =========================================================================
         let currentProgramCat = 'ALL';
         let currentProgramRegion = 'ALL';
 
@@ -1459,7 +1460,7 @@
             }
 
             container.innerHTML = filtered.map(item => `
-                <div class="bento-card p-6 rounded-[26px] ${item.applied ? 'ring-1 ring-emerald-500/40' : ''} flex flex-col justify-between">
+                <div class="bento-card p-5 sm:p-6 rounded-[24px] sm:rounded-[26px] ${item.applied ? 'ring-1 ring-emerald-500/40' : ''} flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <div class="flex items-center gap-2 text-[11px] font-semibold">
@@ -1467,7 +1468,7 @@
                                 <span class="text-[#d2d2d7]">|</span>
                                 <span class="text-[#1d1d1f]">${item.category}</span>
                                 <span class="text-[#d2d2d7]">|</span>
-                                <span class="text-[#86868b] truncate max-w-[140px]">${item.org}</span>
+                                <span class="text-[#86868b] truncate max-w-[120px] sm:max-w-[140px]">${item.org}</span>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full ${item.dDay === 'D-3' ? 'bg-rose-50 text-[#ff3b30]' : 'bg-[#f5f5f7] text-[#1d1d1f]'}">${item.dDay}</span>
@@ -1476,7 +1477,7 @@
                                 </button>
                             </div>
                         </div>
-                        <h3 class="text-base font-bold text-[#1d1d1f] leading-snug mb-3">${item.title}</h3>
+                        <h3 class="text-sm sm:text-base font-bold text-[#1d1d1f] leading-snug mb-3">${item.title}</h3>
                         <div class="space-y-1.5 text-xs bg-[#f5f5f7] p-3.5 rounded-2xl">
                             <p class="text-[#6e6e73]"><span class="font-semibold text-[#1d1d1f]">대상:</span> ${item.target}</p>
                             <p class="text-[#6e6e73]"><span class="font-semibold text-[#1d1d1f]">혜택:</span> <span class="text-[#0071e3] font-bold">${item.benefit}</span></p>
@@ -1537,9 +1538,6 @@
             renderPrograms(category);
         }
 
-        // =========================================================================
-        // 5. TAB 03: 금융·절세 계산기 & 고정비 트래커
-        // =========================================================================
         function calcSalaryTax() {
             const annual = Number(document.getElementById('annual-salary-input').value) || 0;
             const monthlyGross = (annual * 10000) / 12;
@@ -1676,16 +1674,13 @@
             renderHomeDashboard();
         }
 
-        // =========================================================================
-        // 6. TAB 04: 출근길 전환
-        // =========================================================================
         function switchCommute(origin) {
             ['namgu', 'seomyeon', 'haeundae'].forEach(key => {
                 const btn = document.getElementById('commute-' + key);
                 if (key === origin) {
-                    btn.className = "px-3.5 py-1.5 text-xs font-semibold bg-[#1d1d1f] text-white rounded-full transition";
+                    btn.className = "px-3.5 py-1.5 text-xs font-semibold bg-[#1d1d1f] text-white rounded-full shrink-0 transition";
                 } else {
-                    btn.className = "px-3.5 py-1.5 text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] rounded-full transition";
+                    btn.className = "px-3.5 py-1.5 text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] rounded-full shrink-0 transition";
                 }
             });
 
@@ -1701,9 +1696,6 @@
             `).join('');
         }
 
-        // =========================================================================
-        // 7. 모달 및 토스트 유틸리티
-        // =========================================================================
         function openHousingModal(id) {
             const item = housingData.find(h => h.id === id);
             if (!item) return;
@@ -1790,7 +1782,6 @@
             }, 2600);
         }
 
-        // 초기 렌더링 및 외부 data.json 자동 동기화 연동
         window.onload = async function() {
             const savedState = loadSavedState();
 
@@ -1799,7 +1790,7 @@
                 if (savedState.jeonse) document.getElementById('jeonse-loan-input').value = savedState.jeonse;
                 if (savedState.transit) document.getElementById('transit-cost-input').value = savedState.transit;
             }
-            // GitHub Actions로 생성된 data.json이 존재하면 최신 데이터 자동 병합
+
             try {
                 const res = await fetch('./data.json?t=' + Date.now());
                 if (res.ok) {
@@ -1825,9 +1816,9 @@
                             applied: appliedIds.has(item.id)
                         }));
                     }
-                    // 날씨, 시장 지표, 아침 뉴스 자동 반영
                     if (remoteData.weather) {
                         const w = remoteData.weather;
+                        document.getElementById('cockpit-weather-mini').textContent = `${w.temp}°C ${w.status} →`;
                         document.getElementById('briefing-weather-temp').innerHTML = `${w.temp}° <span class="text-sm font-normal text-[#a1a1a6]">${w.status}</span>`;
                         document.getElementById('briefing-weather-sub').textContent = `최저 ${w.min}° / 최고 ${w.max}° · 미세먼지 ${w.dust}`;
                         if (Array.isArray(w.tips)) {
@@ -1861,9 +1852,7 @@
                         `).join('');
                     }
                 }
-            } catch (e) {
-                // 로컬 단독 실행 시 기본 데이터 유지
-            }
+            } catch (e) {}
 
             renderHousing();
             renderPrograms();
