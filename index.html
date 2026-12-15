@@ -59,10 +59,11 @@
             -webkit-backdrop-filter: saturate(180%) blur(20px);
         }
         .apple-bottom-dock {
-            background: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.94);
             backdrop-filter: saturate(180%) blur(24px);
             -webkit-backdrop-filter: saturate(180%) blur(24px);
-            padding-bottom: var(--safe-bottom);
+            padding-bottom: max(10px, var(--safe-bottom));
+            pointer-events: auto;
         }
         .tesla-cockpit {
             background: linear-gradient(145deg, #161618 0%, #0a0a0c 100%);
@@ -109,21 +110,21 @@
 
                 <!-- 데스크톱 중앙 필(Pill) 세그먼트 내비게이션 -->
                 <nav class="hidden md:flex items-center pill-segment" aria-label="Tabs">
-                    <button onclick="switchTab('tab0')" id="btn-tab0" class="tab-btn active px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1d1d1f] shadow-xs transition-all">
+                    <button type="button" onclick="switchTab('tab0')" id="btn-tab0" class="tab-btn active px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-[#1d1d1f] shadow-xs transition-all">
                         Overview
                     </button>
-                    <button onclick="switchTab('tab1')" id="btn-tab1" class="tab-btn px-4 py-1.5 rounded-full text-xs font-medium text-[#6e6e73] hover:text-[#1d1d1f] transition-all flex items-center gap-1.5">
+                    <button type="button" onclick="switchTab('tab1')" id="btn-tab1" class="tab-btn px-4 py-1.5 rounded-full text-xs font-medium text-[#6e6e73] hover:text-[#1d1d1f] transition-all flex items-center gap-1.5">
                         <span>01. 주거</span>
                         <span id="nav-housing-count" class="text-[10px] opacity-70">7</span>
                     </button>
-                    <button onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn px-4 py-1.5 rounded-full text-xs font-medium text-[#6e6e73] hover:text-[#1d1d1f] transition-all flex items-center gap-1.5">
+                    <button type="button" onclick="switchTab('tab2')" id="btn-tab2" class="tab-btn px-4 py-1.5 rounded-full text-xs font-medium text-[#6e6e73] hover:text-[#1d1d1f] transition-all flex items-center gap-1.5">
                         <span>02. 지원사업</span>
                         <span id="nav-prog-count" class="text-[10px] opacity-70">10</span>
                     </button>
-                    <button onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn px-4 py-1.5 rounded-full text-xs font-medium text-[#6e6e73] hover:text-[#1d1d1f] transition-all">
+                    <button type="button" onclick="switchTab('tab3')" id="btn-tab3" class="tab-btn px-4 py-1.5 rounded-full text-xs font-medium text-[#6e6e73] hover:text-[#1d1d1f] transition-all">
                         03. 금융·고정비
                     </button>
-                    <button onclick="switchTab('tab4')" id="btn-tab4" class="tab-btn px-4 py-1.5 rounded-full text-xs font-medium text-[#6e6e73] hover:text-[#1d1d1f] transition-all">
+                    <button type="button" onclick="switchTab('tab4')" id="btn-tab4" class="tab-btn px-4 py-1.5 rounded-full text-xs font-medium text-[#6e6e73] hover:text-[#1d1d1f] transition-all">
                         04. 브리핑
                     </button>
                 </nav>
@@ -134,11 +135,11 @@
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                         <span id="last-sync-time">2026.12.16 08:00</span>
                     </div>
-                    <button onclick="openAppGuideModal()" class="p-2 sm:px-3 sm:py-1.5 bg-black/[0.04] hover:bg-black/[0.08] text-[#1d1d1f] text-xs font-medium rounded-full transition inline-flex items-center gap-1.5" title="앱 설치 안내">
+                    <button type="button" onclick="openAppGuideModal()" class="p-2 sm:px-3 sm:py-1.5 bg-black/[0.04] hover:bg-black/[0.08] text-[#1d1d1f] text-xs font-medium rounded-full transition inline-flex items-center gap-1.5" title="앱 설치 안내">
                         <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">App 설치</span>
                     </button>
-                    <button onclick="dailySync()" class="px-3 py-1.5 bg-[#0071e3] hover:bg-[#0077ed] active:scale-95 text-white text-xs font-medium rounded-full transition inline-flex items-center gap-1.5">
+                    <button type="button" onclick="dailySync()" class="px-3 py-1.5 bg-[#0071e3] hover:bg-[#0077ed] active:scale-95 text-white text-xs font-medium rounded-full transition inline-flex items-center gap-1.5">
                         <i data-lucide="refresh-cw" class="w-3 h-3"></i>
                         <span>최신화</span>
                     </button>
@@ -166,7 +167,7 @@
                         <p class="text-xs sm:text-sm text-[#a1a1a6] mt-1">부산 주거 공고, 지원사업 현황 및 디브이컴퍼니 출근 텔레메트리</p>
                     </div>
 
-                    <!-- Tesla Navigation Route Bar (모바일 폭 대응 w-full) -->
+                    <!-- Tesla Navigation Route Bar -->
                     <div onclick="switchTab('tab4')" class="cursor-pointer bg-white/[0.06] hover:bg-white/[0.1] border border-white/10 rounded-2xl p-3.5 sm:p-4 w-full lg:w-auto lg:min-w-[340px] transition">
                         <div class="flex items-center justify-between text-[11px] text-[#a1a1a6] mb-2">
                             <span>감만동 석포로 34</span>
@@ -183,7 +184,7 @@
                     </div>
                 </div>
 
-                <!-- 4대 핵심 메트릭 (모바일 2열 그리드 최적화) -->
+                <!-- 4대 핵심 메트릭 -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6 pt-5 sm:pt-6">
                     <div onclick="switchTab('tab1')" class="cursor-pointer group bg-white/[0.03] sm:bg-transparent p-3 sm:p-0 rounded-2xl">
                         <span class="text-[11px] font-medium text-[#86868b] block">01. 주거/부동산</span>
@@ -222,7 +223,7 @@
                         </div>
                         <p class="text-xs text-[#86868b] mt-0.5">최신 동기화된 주거 공고 및 지원사업 항목입니다.</p>
                     </div>
-                    <button onclick="resetLocalData()" class="text-[11px] font-medium text-[#86868b] hover:text-[#1d1d1f] transition shrink-0">초기화</button>
+                    <button type="button" onclick="resetLocalData()" class="text-[11px] font-medium text-[#86868b] hover:text-[#1d1d1f] transition shrink-0">초기화</button>
                 </div>
                 <div id="daily-new-feed" class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4"></div>
             </div>
@@ -232,7 +233,7 @@
                 <div class="lg:col-span-7 bento-card rounded-[24px] sm:rounded-[26px] p-5 sm:p-6">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="text-sm sm:text-base font-bold text-[#1d1d1f]">마감 임박 리스트</h3>
-                        <button onclick="switchTab('tab1')" class="text-xs font-medium text-[#0071e3] hover:underline">전체 보기</button>
+                        <button type="button" onclick="switchTab('tab1')" class="text-xs font-medium text-[#0071e3] hover:underline">전체 보기</button>
                     </div>
                     <div id="home-urgent-list" class="divide-y divide-black/[0.05]"></div>
                 </div>
@@ -241,7 +242,7 @@
                     <div>
                         <div class="flex items-center justify-between mb-3.5">
                             <h3 class="text-sm sm:text-base font-bold text-[#1d1d1f]">디브이컴퍼니 출근 콕핏</h3>
-                            <button onclick="switchTab('tab4')" class="text-xs font-medium text-[#0071e3] hover:underline">경로 상세</button>
+                            <button type="button" onclick="switchTab('tab4')" class="text-xs font-medium text-[#0071e3] hover:underline">경로 상세</button>
                         </div>
                         <div class="p-3.5 sm:p-4 rounded-2xl bg-[#f5f5f7] space-y-2 text-xs">
                             <div class="flex items-center justify-between gap-2">
@@ -285,36 +286,36 @@
                         <p class="text-xs text-[#86868b] mt-1">LH 청약플러스 및 부산도시공사(BMC)의 부산 전 지역구 청년 주거 공고</p>
                     </div>
                     <div class="flex items-center gap-2 self-start sm:self-auto">
-                        <button onclick="filterHousing('SAVED')" class="housing-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition inline-flex items-center gap-1.5">
+                        <button type="button" onclick="filterHousing('SAVED', this)" class="housing-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition inline-flex items-center gap-1.5">
                             <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-500"></i>
                             <span>관심 공고</span>
                         </button>
-                        <button onclick="filterHousing('APPLIED')" class="housing-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition inline-flex items-center gap-1.5">
+                        <button type="button" onclick="filterHousing('APPLIED', this)" class="housing-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition inline-flex items-center gap-1.5">
                             <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
                             <span>신청완료</span>
                         </button>
                     </div>
                 </div>
-                <!-- 지역구 필터 (가로 스와이프) -->
+                <!-- 지역구 필터 -->
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-3 border-t border-black/[0.05]">
-                    <button onclick="filterHousing('ALL')" class="housing-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shrink-0 transition">부산 전체</button>
-                    <button onclick="filterHousing('남구')" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">남구</button>
-                    <button onclick="filterHousing('연제구')" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">연제구</button>
-                    <button onclick="filterHousing('금정구')" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">금정구</button>
-                    <button onclick="filterHousing('수영구')" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">수영구</button>
-                    <button onclick="filterHousing('부산진구')" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">부산진구</button>
-                    <button onclick="filterHousing('동래구')" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">동래구</button>
-                    <button onclick="filterHousing('해운대구')" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">해운대구</button>
+                    <button type="button" onclick="filterHousing('ALL', this)" class="housing-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shrink-0 transition">부산 전체</button>
+                    <button type="button" onclick="filterHousing('남구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">남구</button>
+                    <button type="button" onclick="filterHousing('연제구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">연제구</button>
+                    <button type="button" onclick="filterHousing('금정구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">금정구</button>
+                    <button type="button" onclick="filterHousing('수영구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">수영구</button>
+                    <button type="button" onclick="filterHousing('부산진구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">부산진구</button>
+                    <button type="button" onclick="filterHousing('동래구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">동래구</button>
+                    <button type="button" onclick="filterHousing('해운대구', this)" class="housing-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">해운대구</button>
                 </div>
             </div>
 
             <!-- 유형/기관/검색 바 -->
             <div class="bento-card p-3.5 sm:p-4 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                    <button onclick="setHousingType('ALL')" class="housing-type-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shrink-0 transition">전체 유형</button>
-                    <button onclick="setHousingType('매입임대')" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">청년 매입임대</button>
-                    <button onclick="setHousingType('행복주택')" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">행복주택</button>
-                    <button onclick="setHousingType('전세임대')" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">전세임대</button>
+                    <button type="button" onclick="setHousingType('ALL', this)" class="housing-type-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shrink-0 transition">전체 유형</button>
+                    <button type="button" onclick="setHousingType('매입임대', this)" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">청년 매입임대</button>
+                    <button type="button" onclick="setHousingType('행복주택', this)" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">행복주택</button>
+                    <button type="button" onclick="setHousingType('전세임대', this)" class="housing-type-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">전세임대</button>
                     <select id="housing-org-select" onchange="renderHousing()" class="px-3.5 py-1.5 bg-[#f5f5f7] rounded-full text-xs font-medium text-[#1d1d1f] shrink-0 focus:outline-none">
                         <option value="ALL">전체 기관 (LH + BMC)</option>
                         <option value="LH">LH 한국토지주택공사</option>
@@ -344,30 +345,30 @@
                         <p class="text-xs text-[#86868b] mt-1">자산형성·생활비·직무교육·문화바우처 등 신청 가능한 지원사업 트래커</p>
                     </div>
                     <div class="flex items-center gap-2 self-start sm:self-auto">
-                        <button onclick="filterPrograms('SAVED')" class="prog-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition inline-flex items-center gap-1.5">
+                        <button type="button" onclick="filterPrograms('SAVED', this)" class="prog-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition inline-flex items-center gap-1.5">
                             <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400 text-amber-500"></i>
                             <span>관심 사업</span>
                         </button>
-                        <button onclick="filterPrograms('APPLIED')" class="prog-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition inline-flex items-center gap-1.5">
+                        <button type="button" onclick="filterPrograms('APPLIED', this)" class="prog-filter-btn px-3 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition inline-flex items-center gap-1.5">
                             <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
                             <span>신청완료</span>
                         </button>
                     </div>
                 </div>
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-3 border-t border-black/[0.05]">
-                    <button onclick="filterPrograms('ALL')" class="prog-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shrink-0 transition">전체 분야</button>
-                    <button onclick="filterPrograms('자산/금융')" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">자산·목돈마련</button>
-                    <button onclick="filterPrograms('생활/주거')" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">생활·주거·교통</button>
-                    <button onclick="filterPrograms('교육/직무')" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">교육·직무</button>
-                    <button onclick="filterPrograms('문화/건강')" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">문화·건강</button>
+                    <button type="button" onclick="filterPrograms('ALL', this)" class="prog-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shrink-0 transition">전체 분야</button>
+                    <button type="button" onclick="filterPrograms('자산/금융', this)" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">자산·목돈마련</button>
+                    <button type="button" onclick="filterPrograms('생활/주거', this)" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">생활·주거·교통</button>
+                    <button type="button" onclick="filterPrograms('교육/직무', this)" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">교육·직무</button>
+                    <button type="button" onclick="filterPrograms('문화/건강', this)" class="prog-filter-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">문화·건강</button>
                 </div>
             </div>
 
             <div class="bento-card p-3.5 sm:p-4 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                    <button onclick="setProgramRegion('ALL')" class="prog-region-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shrink-0 transition">전체 (부산+전국)</button>
-                    <button onclick="setProgramRegion('부산')" class="prog-region-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">부산 지역한정</button>
-                    <button onclick="setProgramRegion('전국')" class="prog-region-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">전국 공통</button>
+                    <button type="button" onclick="setProgramRegion('ALL', this)" class="prog-region-btn active px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white shrink-0 transition">전체 (부산+전국)</button>
+                    <button type="button" onclick="setProgramRegion('부산', this)" class="prog-region-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">부산 지역한정</button>
+                    <button type="button" onclick="setProgramRegion('전국', this)" class="prog-region-btn px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] shrink-0 transition">전국 공통</button>
                 </div>
                 <div class="relative w-full md:w-64">
                     <input type="text" id="program-search" oninput="renderPrograms()" placeholder="지원사업명·혜택 검색..." class="w-full pl-3.5 pr-8 py-2 bg-[#f5f5f7] rounded-full text-xs text-[#1d1d1f] placeholder-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#0071e3]">
@@ -552,9 +553,9 @@
                         </div>
 
                         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar mb-3 pt-3 border-t border-black/[0.05]">
-                            <button onclick="switchCommute('namgu')" id="commute-namgu" class="px-3.5 py-1.5 text-xs font-semibold bg-[#1d1d1f] text-white rounded-full shrink-0 transition">버스+지하철 환승</button>
-                            <button onclick="switchCommute('seomyeon')" id="commute-seomyeon" class="px-3.5 py-1.5 text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] rounded-full shrink-0 transition">자차 · 택시 (황령터널)</button>
-                            <button onclick="switchCommute('haeundae')" id="commute-haeundae" class="px-3.5 py-1.5 text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] rounded-full shrink-0 transition">퇴근길 역방향</button>
+                            <button type="button" onclick="switchCommute('namgu')" id="commute-namgu" class="px-3.5 py-1.5 text-xs font-semibold bg-[#1d1d1f] text-white rounded-full shrink-0 transition">버스+지하철 환승</button>
+                            <button type="button" onclick="switchCommute('seomyeon')" id="commute-seomyeon" class="px-3.5 py-1.5 text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] rounded-full shrink-0 transition">자차 · 택시 (황령터널)</button>
+                            <button type="button" onclick="switchCommute('haeundae')" id="commute-haeundae" class="px-3.5 py-1.5 text-xs font-medium bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f] rounded-full shrink-0 transition">퇴근길 역방향</button>
                         </div>
 
                         <div id="commute-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -618,27 +619,27 @@
     </main>
 
     <!-- 모바일 전용 Apple Style Bottom Dock (S23+ 등 모든 스마트폰 하단 고정) -->
-    <nav class="md:hidden fixed bottom-0 inset-x-0 apple-bottom-dock border-t border-black/[0.06] z-40 px-2 pt-1.5 pb-1.5">
+    <nav class="md:hidden fixed bottom-0 inset-x-0 apple-bottom-dock border-t border-black/[0.08] z-50 px-2 pt-1.5 select-none">
         <div class="grid grid-cols-5 gap-1">
-            <button onclick="switchTab('tab0')" id="m-btn-tab0" class="m-tab-btn active flex flex-col items-center justify-center py-1 text-[#0071e3] transition">
-                <i data-lucide="layout-grid" class="w-5 h-5"></i>
-                <span class="text-[10px] font-semibold mt-0.5">Overview</span>
+            <button type="button" onclick="switchTab('tab0')" id="m-btn-tab0" class="m-tab-btn active flex flex-col items-center justify-center min-h-[48px] py-1.5 text-[#0071e3] touch-manipulation transition">
+                <i data-lucide="layout-grid" class="w-5 h-5 pointer-events-none"></i>
+                <span class="text-[10px] font-semibold mt-0.5 pointer-events-none">Overview</span>
             </button>
-            <button onclick="switchTab('tab1')" id="m-btn-tab1" class="m-tab-btn flex flex-col items-center justify-center py-1 text-[#86868b] transition">
-                <i data-lucide="building-2" class="w-5 h-5"></i>
-                <span class="text-[10px] font-medium mt-0.5">주거</span>
+            <button type="button" onclick="switchTab('tab1')" id="m-btn-tab1" class="m-tab-btn flex flex-col items-center justify-center min-h-[48px] py-1.5 text-[#86868b] touch-manipulation transition">
+                <i data-lucide="building-2" class="w-5 h-5 pointer-events-none"></i>
+                <span class="text-[10px] font-medium mt-0.5 pointer-events-none">주거</span>
             </button>
-            <button onclick="switchTab('tab2')" id="m-btn-tab2" class="m-tab-btn flex flex-col items-center justify-center py-1 text-[#86868b] transition">
-                <i data-lucide="briefcase" class="w-5 h-5"></i>
-                <span class="text-[10px] font-medium mt-0.5">지원사업</span>
+            <button type="button" onclick="switchTab('tab2')" id="m-btn-tab2" class="m-tab-btn flex flex-col items-center justify-center min-h-[48px] py-1.5 text-[#86868b] touch-manipulation transition">
+                <i data-lucide="briefcase" class="w-5 h-5 pointer-events-none"></i>
+                <span class="text-[10px] font-medium mt-0.5 pointer-events-none">지원사업</span>
             </button>
-            <button onclick="switchTab('tab3')" id="m-btn-tab3" class="m-tab-btn flex flex-col items-center justify-center py-1 text-[#86868b] transition">
-                <i data-lucide="wallet" class="w-5 h-5"></i>
-                <span class="text-[10px] font-medium mt-0.5">고정비</span>
+            <button type="button" onclick="switchTab('tab3')" id="m-btn-tab3" class="m-tab-btn flex flex-col items-center justify-center min-h-[48px] py-1.5 text-[#86868b] touch-manipulation transition">
+                <i data-lucide="wallet" class="w-5 h-5 pointer-events-none"></i>
+                <span class="text-[10px] font-medium mt-0.5 pointer-events-none">고정비</span>
             </button>
-            <button onclick="switchTab('tab4')" id="m-btn-tab4" class="m-tab-btn flex flex-col items-center justify-center py-1 text-[#86868b] transition">
-                <i data-lucide="compass" class="w-5 h-5"></i>
-                <span class="text-[10px] font-medium mt-0.5">브리핑</span>
+            <button type="button" onclick="switchTab('tab4')" id="m-btn-tab4" class="m-tab-btn flex flex-col items-center justify-center min-h-[48px] py-1.5 text-[#86868b] touch-manipulation transition">
+                <i data-lucide="compass" class="w-5 h-5 pointer-events-none"></i>
+                <span class="text-[10px] font-medium mt-0.5 pointer-events-none">브리핑</span>
             </button>
         </div>
     </nav>
@@ -651,7 +652,7 @@
                     <span id="modal-org" class="text-xs font-semibold text-[#0071e3]">기관명</span>
                     <h3 id="modal-title" class="text-base sm:text-lg font-bold text-[#1d1d1f] mt-1 leading-snug">공고 제목</h3>
                 </div>
-                <button onclick="closeDetailModal()" class="p-1.5 text-[#86868b] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] rounded-full transition">
+                <button type="button" onclick="closeDetailModal()" class="p-1.5 text-[#86868b] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] rounded-full transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -661,12 +662,12 @@
                     <span class="text-[#86868b] block text-[11px]">게시판 검색 키워드</span>
                     <span id="modal-keyword" class="text-[#1d1d1f] font-mono font-semibold text-xs">청년 매입임대</span>
                 </div>
-                <button onclick="copyModalKeyword()" class="px-3.5 py-1.5 bg-white text-[#1d1d1f] hover:bg-black/5 rounded-full text-xs font-semibold shadow-2xs transition shrink-0">
+                <button type="button" onclick="copyModalKeyword()" class="px-3.5 py-1.5 bg-white text-[#1d1d1f] hover:bg-black/5 rounded-full text-xs font-semibold shadow-2xs transition shrink-0">
                     복사
                 </button>
             </div>
             <div class="flex flex-wrap items-center justify-end gap-2 pt-2">
-                <button onclick="closeDetailModal()" class="px-4 py-2 text-xs font-medium text-[#6e6e73] hover:text-[#1d1d1f] rounded-full transition">닫기</button>
+                <button type="button" onclick="closeDetailModal()" class="px-4 py-2 text-xs font-medium text-[#6e6e73] hover:text-[#1d1d1f] rounded-full transition">닫기</button>
                 <a id="modal-main-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] text-xs font-semibold rounded-full transition">
                     공고대표사이트
                 </a>
@@ -686,7 +687,7 @@
                     <span class="text-[11px] font-semibold text-[#0071e3]">GALAXY S23+ · HOME SCREEN APP</span>
                     <h3 class="text-base font-bold text-[#1d1d1f] mt-0.5">스마트폰 홈 화면 앱 설치 방법</h3>
                 </div>
-                <button onclick="closeAppGuideModal()" class="p-1.5 text-[#86868b] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] rounded-full transition">
+                <button type="button" onclick="closeAppGuideModal()" class="p-1.5 text-[#86868b] hover:text-[#1d1d1f] hover:bg-[#f5f5f7] rounded-full transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
@@ -701,7 +702,7 @@
                 </div>
             </div>
             <div class="flex justify-end">
-                <button onclick="closeAppGuideModal()" class="px-5 py-2 bg-[#1d1d1f] text-white text-xs font-semibold rounded-full transition">확인</button>
+                <button type="button" onclick="closeAppGuideModal()" class="px-5 py-2 bg-[#1d1d1f] text-white text-xs font-semibold rounded-full transition">확인</button>
             </div>
         </div>
     </div>
@@ -713,9 +714,6 @@
     </div>
 
     <script>
-        // =========================================================================
-        // 1. 기본 데이터 및 상태 관리 (LocalStorage 영구 저장 + data.json 연동)
-        // =========================================================================
         const defaultHousingData = [
             {
                 id: 1,
@@ -1096,6 +1094,11 @@
         let taxItems = JSON.parse(JSON.stringify(defaultTaxItems));
         let syncedOnce = false;
         let currentModalKeyword = '';
+        let currentHousingFilter = 'ALL';
+        let currentHousingType = 'ALL';
+        let currentProgramCat = 'ALL';
+        let currentProgramRegion = 'ALL';
+        let toastTimer = null;
 
         function loadSavedState() {
             try {
@@ -1165,32 +1168,51 @@
         }
 
         function switchTab(tabId) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.getElementById(tabId).classList.add('active');
+            try {
+                document.querySelectorAll('.tab-content').forEach(el => {
+                    el.classList.remove('active');
+                    el.style.display = 'none';
+                });
+                const targetSection = document.getElementById(tabId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                    targetSection.style.display = 'block';
+                }
 
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('active', 'bg-white', 'text-[#1d1d1f]', 'font-semibold', 'shadow-xs');
-                btn.classList.add('text-[#6e6e73]', 'font-medium');
-            });
-            const activeBtn = document.getElementById('btn-' + tabId);
-            if (activeBtn) {
-                activeBtn.classList.remove('text-[#6e6e73]', 'font-medium');
-                activeBtn.classList.add('active', 'bg-white', 'text-[#1d1d1f]', 'font-semibold', 'shadow-xs');
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active', 'bg-white', 'text-[#1d1d1f]', 'font-semibold', 'shadow-xs');
+                    btn.classList.add('text-[#6e6e73]', 'font-medium');
+                });
+                const activeBtn = document.getElementById('btn-' + tabId);
+                if (activeBtn) {
+                    activeBtn.classList.remove('text-[#6e6e73]', 'font-medium');
+                    activeBtn.classList.add('active', 'bg-white', 'text-[#1d1d1f]', 'font-semibold', 'shadow-xs');
+                }
+
+                document.querySelectorAll('.m-tab-btn').forEach(btn => {
+                    btn.classList.remove('active', 'text-[#0071e3]');
+                    btn.classList.add('text-[#86868b]');
+                    const labelSpan = btn.querySelector('span');
+                    if (labelSpan) {
+                        labelSpan.classList.remove('font-semibold');
+                        labelSpan.classList.add('font-medium');
+                    }
+                });
+                const activeMBtn = document.getElementById('m-btn-' + tabId);
+                if (activeMBtn) {
+                    activeMBtn.classList.remove('text-[#86868b]');
+                    activeMBtn.classList.add('active', 'text-[#0071e3]');
+                    const labelSpan = activeMBtn.querySelector('span');
+                    if (labelSpan) {
+                        labelSpan.classList.remove('font-medium');
+                        labelSpan.classList.add('font-semibold');
+                    }
+                }
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (err) {
+                console.error('탭 전환 오류:', err);
             }
-
-            document.querySelectorAll('.m-tab-btn').forEach(btn => {
-                btn.classList.remove('active', 'text-[#0071e3]');
-                btn.classList.add('text-[#86868b]');
-                btn.querySelector('span')?.classList.replace('font-semibold', 'font-medium');
-            });
-            const activeMBtn = document.getElementById('m-btn-' + tabId);
-            if (activeMBtn) {
-                activeMBtn.classList.remove('text-[#86868b]');
-                activeMBtn.classList.add('active', 'text-[#0071e3]');
-                activeMBtn.querySelector('span')?.classList.replace('font-medium', 'font-semibold');
-            }
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function dailySync() {
@@ -1276,18 +1298,31 @@
             lucide.createIcons();
         }
 
-        let currentHousingFilter = 'ALL';
-        let currentHousingType = 'ALL';
-
-        function setHousingType(type) {
+        function setHousingType(type, el) {
             currentHousingType = type;
             document.querySelectorAll('.housing-type-btn').forEach(btn => {
                 btn.classList.remove('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
                 btn.classList.add('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
             });
-            event.currentTarget.classList.remove('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
-            event.currentTarget.classList.add('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
+            if (el) {
+                el.classList.remove('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
+                el.classList.add('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
+            }
             renderHousing();
+        }
+
+        function filterHousing(district, el) {
+            document.querySelectorAll('.housing-filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
+                if (!btn.textContent.includes('관심 공고') && !btn.textContent.includes('신청완료')) {
+                    btn.classList.add('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
+                }
+            });
+            if (el) {
+                el.classList.remove('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
+                el.classList.add('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
+            }
+            renderHousing(district);
         }
 
         function renderHousing(filterDist = currentHousingFilter) {
@@ -1341,7 +1376,7 @@
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full ${item.dDay === 'D-4' ? 'bg-rose-50 text-[#ff3b30]' : 'bg-[#f5f5f7] text-[#1d1d1f]'}">${item.dDay}</span>
-                                <button onclick="toggleSaveHousing(${item.id})" class="p-1.5 rounded-full hover:bg-[#f5f5f7] transition" title="관심 공고">
+                                <button type="button" onclick="toggleSaveHousing(${item.id})" class="p-1.5 rounded-full hover:bg-[#f5f5f7] transition" title="관심 공고">
                                     <i data-lucide="star" class="w-4 h-4 ${item.saved ? 'fill-amber-400 text-amber-500' : 'text-[#d2d2d7]'}"></i>
                                 </button>
                             </div>
@@ -1356,12 +1391,12 @@
                     <div class="mt-4 pt-3.5 border-t border-black/[0.05] flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
                             <span class="text-[11px] text-[#86868b]">${item.deadline}</span>
-                            <button onclick="toggleAppliedHousing(${item.id})" class="px-2.5 py-1 text-[11px] font-semibold rounded-full transition ${item.applied ? 'bg-emerald-50 text-emerald-700' : 'bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f]'}">
+                            <button type="button" onclick="toggleAppliedHousing(${item.id})" class="px-2.5 py-1 text-[11px] font-semibold rounded-full transition ${item.applied ? 'bg-emerald-50 text-emerald-700' : 'bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f]'}">
                                 ${item.applied ? '✓ 신청완료' : '신청표시'}
                             </button>
                         </div>
                         <div class="flex items-center gap-1.5">
-                            <button onclick="openHousingModal(${item.id})" class="px-2.5 py-1 text-[11px] font-semibold bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] rounded-full transition">요약</button>
+                            <button type="button" onclick="openHousingModal(${item.id})" class="px-2.5 py-1 text-[11px] font-semibold bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] rounded-full transition">요약</button>
                             <a href="${item.mainUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-[11px] font-semibold bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] rounded-full transition">
                                 공고대표사이트
                             </a>
@@ -1392,34 +1427,35 @@
                 target.applied = !target.applied;
                 saveState();
                 renderHousing();
-                showToast(target.applied ? '신청완료 상태로 표시했습니다.' : '신청표시를 해제했습니다.');
+                showToast(target.applied ? '신청완료로 표시했습니다.' : '신청표시를 해제했습니다.');
             }
         }
 
-        function filterHousing(district) {
-            document.querySelectorAll('.housing-filter-btn').forEach(btn => {
-                btn.classList.remove('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
-                if (!btn.textContent.includes('관심 공고') && !btn.textContent.includes('신청완료')) {
-                    btn.classList.add('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
-                }
-            });
-            event.currentTarget.classList.remove('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
-            event.currentTarget.classList.add('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
-            renderHousing(district);
-        }
-
-        let currentProgramCat = 'ALL';
-        let currentProgramRegion = 'ALL';
-
-        function setProgramRegion(region) {
+        function setProgramRegion(region, el) {
             currentProgramRegion = region;
             document.querySelectorAll('.prog-region-btn').forEach(btn => {
                 btn.classList.remove('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
                 btn.classList.add('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
             });
-            event.currentTarget.classList.remove('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
-            event.currentTarget.classList.add('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
+            if (el) {
+                el.classList.remove('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
+                el.classList.add('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
+            }
             renderPrograms();
+        }
+
+        function filterPrograms(category, el) {
+            document.querySelectorAll('.prog-filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
+                if (!btn.textContent.includes('관심 사업') && !btn.textContent.includes('신청완료')) {
+                    btn.classList.add('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
+                }
+            });
+            if (el) {
+                el.classList.remove('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
+                el.classList.add('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
+            }
+            renderPrograms(category);
         }
 
         function renderPrograms(filterCat = currentProgramCat) {
@@ -1472,7 +1508,7 @@
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <span class="px-2.5 py-0.5 text-[11px] font-bold rounded-full ${item.dDay === 'D-3' ? 'bg-rose-50 text-[#ff3b30]' : 'bg-[#f5f5f7] text-[#1d1d1f]'}">${item.dDay}</span>
-                                <button onclick="toggleSaveProgram(${item.id})" class="p-1.5 rounded-full hover:bg-[#f5f5f7] transition" title="관심 지원사업">
+                                <button type="button" onclick="toggleSaveProgram(${item.id})" class="p-1.5 rounded-full hover:bg-[#f5f5f7] transition" title="관심 지원사업">
                                     <i data-lucide="star" class="w-4 h-4 ${item.saved ? 'fill-amber-400 text-amber-500' : 'text-[#d2d2d7]'}"></i>
                                 </button>
                             </div>
@@ -1486,12 +1522,12 @@
                     <div class="mt-4 pt-3.5 border-t border-black/[0.05] flex flex-wrap items-center justify-between gap-2">
                         <div class="flex items-center gap-2">
                             <span class="text-[11px] text-[#86868b]">${item.deadline}</span>
-                            <button onclick="toggleAppliedProgram(${item.id})" class="px-2.5 py-1 text-[11px] font-semibold rounded-full transition ${item.applied ? 'bg-emerald-50 text-emerald-700' : 'bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f]'}">
+                            <button type="button" onclick="toggleAppliedProgram(${item.id})" class="px-2.5 py-1 text-[11px] font-semibold rounded-full transition ${item.applied ? 'bg-emerald-50 text-emerald-700' : 'bg-[#f5f5f7] text-[#6e6e73] hover:text-[#1d1d1f]'}">
                                 ${item.applied ? '✓ 신청완료' : '신청표시'}
                             </button>
                         </div>
                         <div class="flex items-center gap-1.5">
-                            <button onclick="openProgramModal(${item.id})" class="px-2.5 py-1 text-[11px] font-semibold bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] rounded-full transition">요약</button>
+                            <button type="button" onclick="openProgramModal(${item.id})" class="px-2.5 py-1 text-[11px] font-semibold bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] rounded-full transition">요약</button>
                             <a href="${item.mainUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 text-[11px] font-semibold bg-[#f5f5f7] hover:bg-[#e8e8ed] text-[#1d1d1f] rounded-full transition">
                                 공고대표사이트
                             </a>
@@ -1524,18 +1560,6 @@
                 renderPrograms();
                 showToast(target.applied ? '지원사업 신청완료로 표시했습니다.' : '신청표시를 해제했습니다.');
             }
-        }
-
-        function filterPrograms(category) {
-            document.querySelectorAll('.prog-filter-btn').forEach(btn => {
-                btn.classList.remove('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
-                if (!btn.textContent.includes('관심 사업') && !btn.textContent.includes('신청완료')) {
-                    btn.classList.add('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
-                }
-            });
-            event.currentTarget.classList.remove('bg-[#f5f5f7]', 'text-[#6e6e73]', 'font-medium');
-            event.currentTarget.classList.add('active', 'bg-[#1d1d1f]', 'text-white', 'font-semibold');
-            renderPrograms(category);
         }
 
         function calcSalaryTax() {
@@ -1652,7 +1676,7 @@
             container.innerHTML = subscriptions.map(sub => `
                 <div class="p-3.5 rounded-2xl transition flex items-center justify-between gap-3 ${sub.active ? 'bg-[#f5f5f7]' : 'bg-[#f5f5f7]/50 opacity-55'}">
                     <div class="flex items-center gap-3 min-w-0">
-                        <button onclick="toggleSub(${sub.id})" class="w-10 h-6 rounded-full transition p-0.5 flex items-center shrink-0 ${sub.active ? 'bg-[#34c759] justify-end' : 'bg-[#d1d1d6] justify-start'}" title="활성/해지 전환">
+                        <button type="button" onclick="toggleSub(${sub.id})" class="w-10 h-6 rounded-full transition p-0.5 flex items-center shrink-0 ${sub.active ? 'bg-[#34c759] justify-end' : 'bg-[#d1d1d6] justify-start'}" title="활성/해지 전환">
                             <span class="w-5 h-5 rounded-full bg-white shadow-xs block"></span>
                         </button>
                         <div class="min-w-0">
@@ -1665,7 +1689,7 @@
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                         <span class="text-xs font-bold text-[#1d1d1f]">${sub.price.toLocaleString()}원</span>
-                        <button onclick="deleteSub(${sub.id})" class="p-1.5 text-[#86868b] hover:text-[#ff3b30] rounded-full transition" title="삭제">
+                        <button type="button" onclick="deleteSub(${sub.id})" class="p-1.5 text-[#86868b] hover:text-[#ff3b30] rounded-full transition" title="삭제">
                             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
@@ -1771,7 +1795,6 @@
             modal.classList.remove('flex');
         }
 
-        let toastTimer = null;
         function showToast(msg) {
             const toast = document.getElementById('toast');
             document.getElementById('toast-msg').textContent = msg;
@@ -1863,6 +1886,7 @@
             renderSubscriptions();
             switchCommute('namgu');
             renderHomeDashboard();
+            switchTab('tab0');
             lucide.createIcons();
         };
     </script>
